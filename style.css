@@ -24,7 +24,7 @@ button {
   align-items: center;
   gap: 16px;
   width: 320px;
-  height: 450px;
+  height: 490px;
   background-color: #222;
   border-radius: 8px;
 }
@@ -57,9 +57,18 @@ button {
 }
 
 .clear {
+  font-size: 20px;
   background-color: red;
 }
 
 .equals {
   background-color: blue;
+}
+
+.double-width {
+  width: 128px;
+}
+
+.triple-width {
+  width: 196px;
 }
