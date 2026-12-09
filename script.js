@@ -1,6 +1,8 @@
 const display = document.querySelector(".display");
 const buttons = document.querySelectorAll("button");
 
+const divideByZero = "Nice try";
+
 let num1 = "";
 let num2 = "";
 let operator = "";
@@ -39,7 +41,7 @@ function operate(operator, num1, num2) {
 function calculate(operator, num1, num2) {
   if (num2) {
     const answer = operate(operator, num1 ? Number(num1) : 0, Number(num2));
-    return answer === null ? "Nice try" : String(answer);
+    return answer === null ? divideByZero : String(answer);
   }
 
   return num1 || "0";
@@ -63,7 +65,7 @@ function updateDisplay(display, answer) {
 
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
-    if (num1 === "Nice try") {
+    if (num1 === divideByZero) {
       clearDisplay(display);
     }
 
