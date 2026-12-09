@@ -101,6 +101,22 @@ buttons.forEach((button) => {
           break;
       }
     }
+    if (button.classList.contains("backspace")) {
+      if (state === "result") {
+        clearDisplay(display);
+      }
+
+      switch (state) {
+        case "firstNumber":
+          num1 = num1.slice(0, -1);
+          updateDisplay(display, num1);
+          break;
+        case "secondNumber":
+          num2 = num2.slice(0, -1);
+          updateDisplay(display, num2);
+          break;
+      }
+    }
     if (button.classList.contains("equals")) {
       num1 = calculate(operator, num1, num2);
       num2 = "";
