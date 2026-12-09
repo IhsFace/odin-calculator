@@ -66,6 +66,90 @@ function updateDisplay(display, value) {
   decimalButton.disabled = value.includes(".");
 }
 
+function handleOperator(newOperator) {
+  if (num1 && num2) {
+    num1 = calculate(operator, num1, num2);
+    num2 = "";
+    updateDisplay(display, num1);
+  }
+
+  operator = newOperator;
+  state = "secondNumber";
+}
+
+function handleDigit(digit) {
+  if (state === "result") {
+    clearDisplay(display);
+  }
+
+  switch (state) {
+    case "firstNumber":
+      num1 += digit;
+      updateDisplay(display, num1);
+      break;
+    case "secondNumber":
+      num2 += digit;
+      updateDisplay(display, num2);
+      break;
+  }
+}
+
+function handleBackspace() {
+  if (state === "result") {
+    clearDisplay(display);
+  }
+
+  switch (state) {
+    case "firstNumber":
+      num1 = num1.slice(0, -1);
+      updateDisplay(display, num1);
+      break;
+    case "secondNumber":
+      num2 = num2.slice(0, -1);
+      updateDisplay(display, num2);
+      break;
+  }
+}
+
+function handleEquals() {
+  num1 = calculate(operator, num1, num2);
+  num2 = "";
+  operator = "";
+  state = "result";
+  updateDisplay(display, num1);
+}
+
+document.addEventListener("keydown", (event) => {
+  if (num1 === divideByZero) {
+    clearDisplay(display);
+  }
+
+  if (event.key === "Escape") {
+    clearDisplay(display);
+  }
+  if (event.key === "+") {
+    handleOperator("plus");
+  }
+  if (event.key === "-") {
+    handleOperator("minus");
+  }
+  if (event.key === "*") {
+    handleOperator("times");
+  }
+  if (event.key === "/") {
+    handleOperator("divide");
+  }
+  if ((event.key >= "0" && event.key <= "9") || event.key === ".") {
+    handleDigit(event.key);
+  }
+  if (event.key === "Backspace") {
+    handleBackspace();
+  }
+  if (event.key === "=" || event.key === "Enter") {
+    handleEquals();
+  }
+});
+
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
     if (num1 === divideByZero) {
@@ -76,53 +160,16 @@ buttons.forEach((button) => {
       clearDisplay(display);
     }
     if (button.classList.contains("operator")) {
-      if (num1 && num2) {
-        num1 = calculate(operator, num1, num2);
-        num2 = "";
-        updateDisplay(display, num1);
-      }
-
-      operator = button.id;
-      state = "secondNumber";
+      handleOperator(button.id);
     }
     if (button.classList.contains("digit")) {
-      if (state === "result") {
-        clearDisplay(display);
-      }
-
-      switch (state) {
-        case "firstNumber":
-          num1 += button.textContent;
-          updateDisplay(display, num1);
-          break;
-        case "secondNumber":
-          num2 += button.textContent;
-          updateDisplay(display, num2);
-          break;
-      }
+      handleDigit(button.textContent);
     }
     if (button.classList.contains("backspace")) {
-      if (state === "result") {
-        clearDisplay(display);
-      }
-
-      switch (state) {
-        case "firstNumber":
-          num1 = num1.slice(0, -1);
-          updateDisplay(display, num1);
-          break;
-        case "secondNumber":
-          num2 = num2.slice(0, -1);
-          updateDisplay(display, num2);
-          break;
-      }
+      handleBackspace();
     }
     if (button.classList.contains("equals")) {
-      num1 = calculate(operator, num1, num2);
-      num2 = "";
-      operator = "";
-      state = "result";
-      updateDisplay(display, num1);
+      handleEquals();
     }
   });
 });
