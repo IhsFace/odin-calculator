@@ -1,69 +1,63 @@
 const display = document.querySelector(".display");
 const buttons = document.querySelectorAll("button");
 
-let operator = "";
 let num1 = "";
 let num2 = "";
-let operatorClicked = false;
-let result = false;
+let operator = "";
+let state = "firstNumber";
 
 function add(num1, num2) {
-  return String(num1 + num2);
+  return num1 + num2;
 }
 
 function subtract(num1, num2) {
-  return String(num1 - num2);
+  return num1 - num2;
 }
 
 function multiply(num1, num2) {
-  return String(num1 * num2);
+  return num1 * num2;
 }
 
 function divide(num1, num2) {
-  if (num2 === 0) return "Nice try";
-
-  return String(num1 / num2);
+  return num1 / num2;
 }
 
 function operate(operator, num1, num2) {
-  if (operator === "plus") return add(num1, num2);
-  if (operator === "minus") return subtract(num1, num2);
-  if (operator === "times") return multiply(num1, num2);
-  if (operator === "divide") return divide(num1, num2);
+  switch (operator) {
+    case "plus":
+      return add(num1, num2);
+    case "minus":
+      return subtract(num1, num2);
+    case "times":
+      return multiply(num1, num2);
+    case "divide":
+      if (num2 === 0) return null;
+      return divide(num1, num2);
+  }
 }
 
 function calculate(operator, num1, num2) {
-  if (!num1 && !num2) {
-    return "0";
+  if (num2) {
+    const answer = operate(operator, num1 ? Number(num1) : 0, Number(num2));
+    return answer === null ? "Nice try" : String(answer);
   }
 
-  if (!num1 && num2) {
-    return operate(operator, 0, Number(num2));
-  }
-
-  if (num1 && !num2) {
-    return num1;
-  }
-
-  if (num1 && num2) {
-    return operate(operator, Number(num1), Number(num2));
-  }
+  return num1 || "0";
 }
 
 function clearDisplay(display) {
   num1 = "";
   num2 = "";
   operator = "";
-  operatorClicked = false;
-  result = false;
+  state = "firstNumber";
   display.textContent = "";
 }
 
-function updateDisplay(display, num) {
-  if (num.length > 8) {
-    display.textContent = Number(num).toPrecision(4);
+function updateDisplay(display, answer) {
+  if (answer.length > 8) {
+    display.textContent = Number(answer).toPrecision(4);
   } else {
-    display.textContent = num;
+    display.textContent = answer;
   }
 }
 
@@ -75,9 +69,8 @@ buttons.forEach((button) => {
 
     if (button.classList.contains("clear")) {
       clearDisplay(display);
-    } else if (button.classList.contains("operator")) {
-      result = false;
-
+    }
+    if (button.classList.contains("operator")) {
       if (num1 && num2) {
         num1 = calculate(operator, num1, num2);
         num2 = "";
@@ -85,25 +78,29 @@ buttons.forEach((button) => {
       }
 
       operator = button.id;
-      operatorClicked = true;
-    } else if (button.classList.contains("digit")) {
-      if (result) {
+      state = "secondNumber";
+    }
+    if (button.classList.contains("digit")) {
+      if (state === "result") {
         clearDisplay(display);
       }
 
-      if (!operatorClicked) {
-        num1 += button.textContent;
-        updateDisplay(display, num1);
-      } else {
-        num2 += button.textContent;
-        updateDisplay(display, num2);
+      switch (state) {
+        case "firstNumber":
+          num1 += button.textContent;
+          updateDisplay(display, num1);
+          break;
+        case "secondNumber":
+          num2 += button.textContent;
+          updateDisplay(display, num2);
+          break;
       }
-    } else if (button.classList.contains("equals")) {
+    }
+    if (button.classList.contains("equals")) {
       num1 = calculate(operator, num1, num2);
       num2 = "";
       operator = "";
-      operatorClicked = false;
-      result = true;
+      state = "result";
       updateDisplay(display, num1);
     }
   });
