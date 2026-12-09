@@ -52,13 +52,17 @@ button {
   gap: 8px;
 }
 
-.operator {
-  background-color: orange;
-}
-
 .clear {
   font-size: 20px;
   background-color: red;
+}
+
+.backspace {
+  background-color: blueviolet;
+}
+
+.operator {
+  background-color: orange;
 }
 
 .equals {
@@ -67,8 +71,4 @@ button {
 
 .double-width {
   width: 128px;
-}
-
-.triple-width {
-  width: 196px;
 }
