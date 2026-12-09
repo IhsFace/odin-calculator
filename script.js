@@ -1,5 +1,6 @@
 const display = document.querySelector(".display");
 const buttons = document.querySelectorAll("button");
+const decimalButton = document.querySelector("#decimal");
 
 const divideByZero = "Nice try";
 
@@ -55,12 +56,14 @@ function clearDisplay(display) {
   display.textContent = "";
 }
 
-function updateDisplay(display, answer) {
-  if (answer.length > 8) {
-    display.textContent = Number(answer).toPrecision(4);
+function updateDisplay(display, value) {
+  if (value.length > 8) {
+    display.textContent = Number(value).toPrecision(4);
   } else {
-    display.textContent = answer;
+    display.textContent = value;
   }
+
+  decimalButton.disabled = value.includes(".");
 }
 
 buttons.forEach((button) => {
